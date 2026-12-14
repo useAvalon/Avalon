@@ -9,7 +9,7 @@
 		"start": "bun run build"
 	},
 	"dependencies": {
-		"@builder.io/qwik": "^1.20.4",
+		"@builder.io/qwik": "^1.20.5",
 		"@lit-labs/ssr": "^4.1.0",
 		"@lit-labs/ssr-client": "^1.0.0",
 		"@lit-labs/ssr-dom-shim": "^1.6.0",
@@ -28,24 +28,24 @@
 		"@useavalon/vue": "workspace:^",
 		"gsap": "^3.15.1",
 		"highlight.js": "^11.12.0",
-		"h3": "^2.0.8",
+		"h3": "^2.1.0",
 		"lit": "^3.3.3",
-		"preact": "11.2.0",
-		"preact-render-to-string": "6.8.3",
+		"preact": "11.3.0",
+		"preact-render-to-string": "6.8.4",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
 		"rehype-highlight": "^7.0.0",
 		"solid-js": "^1.9.20",
-		"svelte": "^5.58.0",
+		"svelte": "^5.60.2",
 		"tailwindcss": "^4.3.3",
 		"three": "^0.187.0",
-		"vue": "^3.5.45"
+		"vue": "^3.5.47"
 	},
 	"devDependencies": {
 		"nitro": "3.0.260903-beta",
 		"pagefind": "^1.6.0",
 		"urlpattern-polyfill": "^10.1.0",
-		"vite": "8.3.8",
+		"vite": "8.4.2",
 		"vite-imagetools": "^11.0.0"
 	}
 }
