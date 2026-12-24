@@ -9,7 +9,7 @@ on:
 
 # One workflow run per ref; cancel superseded pushes. Lint → test → typecheck → install-smoke
 # run in sequence (needs:) so only one heavy job uses a runner at a time on Free orgs.
-# The changeset job is PR-only and only needs prepare — it does not sit in that chain.
+# The PR changeset checks run independently of that chain.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -25,10 +25,42 @@ jobs:
     steps:
       - run: true
 
-  changeset:
-    name: changeset
+  dependabot-changesets:
     needs: prepare
     if: >-
+      github.event_name == 'pull_request' &&
+      github.actor == 'dependabot[bot]' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.head_ref, 'dependabot/bun/') &&
+      !contains(github.event.pull_request.labels.*.name, 'no changeset')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      handled: ${{ steps.generate.outputs.handled }}
+    steps:
+      # Only run the base branch's code. Read the PR manifests as Git blobs.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v5
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: latest
+      - id: generate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.number }}
+        run: bun scripts/dependabot-changesets.ts HEAD "$PR_HEAD" "$PR_NUMBER"
+
+  changeset:
+    name: changeset
+    needs: [prepare, dependabot-changesets]
+    if: >-
+      !cancelled() && needs.prepare.result == 'success' &&
       github.event_name == 'pull_request' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       !startsWith(github.head_ref, 'changeset-release/')
@@ -59,13 +91,15 @@ jobs:
             .changeset/*.md
 
       - name: Require changeset for package changes
+        if: needs.dependabot-changesets.outputs.handled != 'true'
         env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
           HAS_PUBLISHABLE: ${{ steps.publishable.outputs.packages }}
           HAS_CHANGESET: ${{ steps.changeset-files.outputs.any_changed }}
           LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
         run: |
           set -euo pipefail
-          if [ "${{ github.event.pull_request.title }}" = "release: version packages" ]; then
+          if [ "$PR_TITLE" = "release: version packages" ]; then
             echo "Skipped: automated Version packages PR."
             exit 0
           fi

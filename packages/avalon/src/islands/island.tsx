@@ -32,12 +32,7 @@ declare global {
 
 /** Supported hydration conditions for island components */
 export type HydrationCondition =
-	| "on:visible"
-	| "on:interaction"
-	| "on:idle"
-	| "on:client"
-	| `media:${string}`
-	| `on:${string}`;
+	"on:visible" | "on:interaction" | "on:idle" | "on:client" | `media:${string}` | `on:${string}`;
 
 /** Supported framework identifiers (without "unknown") */
 export type FrameworkId = Exclude<Framework, "unknown">;

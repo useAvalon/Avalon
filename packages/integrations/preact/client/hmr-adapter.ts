@@ -10,10 +10,7 @@
 import { BaseFrameworkAdapter, type StateSnapshot } from "@useavalon/avalon/client/hmr";
 
 type PreactComponent<P = Record<string, unknown>> =
-	| ((props: P) => PreactVNode | null)
-	| (new (
-			props: P,
-	  ) => PreactClassComponent);
+	((props: P) => PreactVNode | null) | (new (props: P) => PreactClassComponent);
 
 interface PreactClassComponent {
 	render(): PreactVNode | null;

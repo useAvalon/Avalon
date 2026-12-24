@@ -6,11 +6,7 @@ import type { ComponentType, ReactElement } from "react";
  * Hydration condition types
  */
 export type HydrationCondition =
-	| "on:client"
-	| "on:visible"
-	| "on:interaction"
-	| "on:idle"
-	| `media:${string}`;
+	"on:client" | "on:visible" | "on:interaction" | "on:idle" | `media:${string}`;
 
 /**
  * Base render parameters interface

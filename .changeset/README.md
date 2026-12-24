@@ -22,6 +22,7 @@ Merging to `main` opens a **Version packages** PR; merging that PR runs **`build
 
 - **[Changeset Bot](https://github.com/apps/changeset-bot)** — install on **`useAvalon/Avalon`**; comments when a PR likely needs a changeset.
 - **CI `changeset` job** — fails if publishable `packages/**` source changed without `.changeset/*.md`. Escape hatch: add the **`no changeset`** label.
+- **Dependabot Bun updates** — CI adds a patch changeset for each public package with runtime dependency bumps. Development-only bumps need no release. Source edits, peer range changes and existing changesets go through the regular check. GitHub may ask a maintainer to **Approve workflows to run** on the generated commit.
 - **`ci.yml`** — lint, test, typecheck, and **`test:install`** must pass before merging (including the Version packages PR).
 
 ## PR previews (pkg.pr.new)

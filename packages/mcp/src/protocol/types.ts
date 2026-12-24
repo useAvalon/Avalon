@@ -13,12 +13,7 @@
 
 /** JSON value type used across request/response payloads. */
 export type JsonValue =
-	| string
-	| number
-	| boolean
-	| null
-	| JsonValue[]
-	| { [key: string]: JsonValue };
+	string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
 
 /** A JSON-RPC 2.0 message id (absent on notifications). */
 export type JsonRpcId = string | number | null;

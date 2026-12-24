@@ -7,14 +7,7 @@ import type { ServerIslandProp } from "../server-islands/types.ts";
  * Represents the supported UI frameworks for island architecture
  */
 export type Framework =
-	| "solid"
-	| "vue"
-	| "svelte"
-	| "preact"
-	| "react"
-	| "lit"
-	| "qwik"
-	| "unknown";
+	"solid" | "vue" | "svelte" | "preact" | "react" | "lit" | "qwik" | "unknown";
 
 /**
  * Props for the Island component

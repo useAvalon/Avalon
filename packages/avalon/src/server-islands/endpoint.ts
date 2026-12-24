@@ -32,12 +32,7 @@ import { lookupComponent } from "./manifest.ts";
 
 /** Hydration condition type (duplicated to avoid circular import from island.tsx) */
 type HydrationCondition =
-	| "on:visible"
-	| "on:interaction"
-	| "on:idle"
-	| "on:client"
-	| `media:${string}`
-	| `on:${string}`;
+	"on:visible" | "on:interaction" | "on:idle" | "on:client" | `media:${string}` | `on:${string}`;
 
 /**
  * Server island component loaders, keyed by componentId. Generated at build time
