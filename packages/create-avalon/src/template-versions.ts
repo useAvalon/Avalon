@@ -1,4 +1,5 @@
 import { createRequire } from "node:module";
+import { dependencies as avalonDependencies } from "../../avalon/package.json";
 import type { Integration } from "./types";
 
 /**
@@ -50,11 +51,9 @@ export const AGENT_OPTIMIZATION_VERSION = "^0.2.6";
  * `react-dom` 19.3 fails to load `react-dom/server` under Bun 1.3.
  */
 export const THIRD_PARTY_VERSIONS = {
-	// Exactly what @useavalon/avalon depends on. A different Preact in the app
-	// gives the page and the shell renderer two Preact copies, and pages then
-	// render empty.
-	preact: "11.2.0",
-	"preact-render-to-string": "6.8.3",
+	// Bundle the shell renderer's exact pins so the app shares its Preact instance.
+	preact: avalonDependencies.preact,
+	"preact-render-to-string": avalonDependencies["preact-render-to-string"],
 	react: "~19.2.7",
 	"react-dom": "~19.2.7",
 	vite: "~8.3.2",

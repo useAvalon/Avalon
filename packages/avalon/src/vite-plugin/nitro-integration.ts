@@ -302,8 +302,7 @@ function generateActionsClientModule(): string {
 
 /** Decoded server-island payload (dev handler). */
 type DecodedIslandPayload =
-	| { ok: true; props: Record<string, unknown>; srcPath?: string; islandMeta: any }
-	| { ok: false };
+	{ ok: true; props: Record<string, unknown>; srcPath?: string; islandMeta: any } | { ok: false };
 
 /**
  * Decrypts (or, in dev, base64url-decodes) a server-island payload and extracts

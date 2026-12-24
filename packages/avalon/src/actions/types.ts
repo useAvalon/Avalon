@@ -84,8 +84,7 @@ export interface SerializedActionError {
  * `error` is populated. The client never throws for action-level failures.
  */
 export type ActionResult<TOutput, TError = SerializedActionError> =
-	| { data: TOutput; error: undefined }
-	| { data: undefined; error: TError };
+	{ data: TOutput; error: undefined } | { data: undefined; error: TError };
 
 /** A tree of actions and namespaces, as exported under `server`. */
 export interface ActionNamespace {

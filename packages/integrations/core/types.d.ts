@@ -7,12 +7,7 @@ import type { Plugin, ViteDevServer } from "vite";
  * Hydration condition types that determine when an island should become interactive
  */
 export type HydrationCondition =
-	| "on:client"
-	| "on:visible"
-	| "on:interaction"
-	| "on:idle"
-	| `media:${string}`
-	| `on:${string}`;
+	"on:client" | "on:visible" | "on:interaction" | "on:idle" | `media:${string}` | `on:${string}`;
 /**
  * Parameters passed to the integration's render function
  */

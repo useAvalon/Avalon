@@ -10,10 +10,7 @@
 import { BaseFrameworkAdapter, type StateSnapshot } from "@useavalon/avalon/client/hmr";
 
 type ReactComponent<P = Record<string, unknown>> =
-	| ((props: P) => ReactElement | null)
-	| (new (
-			props: P,
-	  ) => ReactClassComponent);
+	((props: P) => ReactElement | null) | (new (props: P) => ReactClassComponent);
 
 interface ReactClassComponent {
 	render(): ReactElement | null;
