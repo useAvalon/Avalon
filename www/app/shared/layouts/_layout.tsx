@@ -66,6 +66,9 @@ export default async function RootLayout({ children, frontmatter }: Readonly<Lay
 							`}`,
 							`document.addEventListener('avalon:before-navigate',clearSearchPending);`,
 							`document.addEventListener('avalon:before-swap',clearSearchPending);`,
+							`document.addEventListener('click',function(e){`,
+							`if(e.target instanceof Element&&e.target.closest('[data-search-trigger]'))openSearch();`,
+							`});`,
 							`document.addEventListener('keydown',function(e){`,
 							`if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();openSearch();}`,
 							`});`,
@@ -120,10 +123,7 @@ export default async function RootLayout({ children, frontmatter }: Readonly<Lay
 								type="button"
 								class={styles.navSearchBtn}
 								aria-label="Search documentation"
-								{...{
-									onclick:
-										"document.documentElement.dataset.avalonOpenSearchPending='1';try{sessionStorage.setItem('avalon-open-search-pending','1')}catch(e){}document.dispatchEvent(new CustomEvent('avalon:open-search'))",
-								}}
+								data-search-trigger=""
 							>
 								<svg
 									class={styles.navSearchIcon}
