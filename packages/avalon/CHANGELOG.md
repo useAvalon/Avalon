@@ -1,5 +1,13 @@
 # @useavalon/avalon
 
+## 0.9.4
+
+### Patch Changes
+
+- [#182](https://github.com/useAvalon/Avalon/pull/182) [`cd58094`](https://github.com/useAvalon/Avalon/commit/cd58094f33f4dd8e133450992f40b1146ebd1467) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update h3 to 2.1.1 and the Oxc parser and transformer to 0.163.0. Pin Preact 11.3.0 and preact-render-to-string 6.8.4 in both Avalon and newly scaffolded apps so they share a single runtime.
+- Updated dependencies []:
+  - @useavalon/core@0.9.4
+
 ## 0.9.3
 
 ### Patch Changes
