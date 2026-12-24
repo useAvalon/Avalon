@@ -1,5 +1,14 @@
 # @useavalon/lit
 
+## 0.1.18
+
+### Patch Changes
+
+- [#182](https://github.com/useAvalon/Avalon/pull/182) [`cd58094`](https://github.com/useAvalon/Avalon/commit/cd58094f33f4dd8e133450992f40b1146ebd1467) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update Babel and the plugins that transform decorators, class properties and TypeScript in Lit components to the 8.1 series.
+- Updated dependencies [[`cd58094`](https://github.com/useAvalon/Avalon/commit/cd58094f33f4dd8e133450992f40b1146ebd1467)]:
+  - @useavalon/avalon@0.9.4
+  - @useavalon/core@0.9.4
+
 ## 0.1.17
 
 ### Patch Changes
