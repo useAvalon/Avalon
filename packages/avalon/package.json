@@ -92,7 +92,7 @@
 	],
 	"devDependencies": {
 		"@types/mime-types": "^3.0.1",
-		"oxc-minify": "^0.163.0"
+		"oxc-minify": "^0.164.0"
 	},
 	"peerDependencies": {
 		"vite": "^8.0.0",
@@ -116,8 +116,8 @@
 		"@useavalon/core": "workspace:^",
 		"h3": "^2.1.1",
 		"marked": "^17.0.6",
-		"oxc-parser": "^0.163.0",
-		"oxc-transform": "^0.163.0",
+		"oxc-parser": "^0.164.0",
+		"oxc-transform": "^0.164.0",
 		"preact": "11.3.0",
 		"preact-render-to-string": "6.8.4",
 		"remark-frontmatter": "^5.0.0",
