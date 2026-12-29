@@ -46,8 +46,8 @@
 	},
 	"devDependencies": {
 		"fast-check": "^4.11.1",
-		"oxc-minify": "^0.163.0",
-		"oxc-transform": "^0.163.0",
+		"oxc-minify": "^0.164.0",
+		"oxc-transform": "^0.164.0",
 		"vitest": "^5.1.2"
 	}
 }

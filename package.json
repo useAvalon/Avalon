@@ -32,22 +32,22 @@
 		"@babel/plugin-proposal-decorators": "^8.1.7",
 		"@babel/plugin-transform-class-properties": "^8.1.5",
 		"@babel/plugin-transform-typescript": "^8.1.8",
-		"@biomejs/biome": "^2.6.11",
+		"@biomejs/biome": "^2.6.12",
 		"@changesets/changelog-github": "^1.0.1",
 		"@changesets/cli": "^3.2.0",
 		"@rolldown/plugin-babel": "^0.3.2",
 		"@tailwindcss/vite": "^4.3.5",
-		"@types/bun": "^1.4.5",
+		"@types/bun": "^1.5.0",
 		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.3.0",
 		"esbuild": "^0.28.2",
 		"fast-check": "^4.11.1",
 		"husky": "^9.1.7",
-		"lint-staged": "^17.7.0",
-		"oxc-minify": "^0.163.0",
-		"oxc-transform": "^0.163.0",
+		"lint-staged": "^17.7.1",
+		"oxc-minify": "^0.164.0",
+		"oxc-transform": "^0.164.0",
 		"typescript": "^7.1.2",
-		"vite": "8.4.4",
+		"vite": "8.4.6",
 		"vitest": "^5.1.2"
 	},
 	"overrides": {
@@ -58,7 +58,7 @@
 	},
 	"dependencies": {
 		"estree-walker": "^3.0.3",
-		"nitro": "^3.0.260903-beta",
+		"nitro": "^3.0.26122300",
 		"zod": "4.6.7"
 	}
 }
