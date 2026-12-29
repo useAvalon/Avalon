@@ -1,5 +1,13 @@
 # @useavalon/preact
 
+## 0.9.5
+
+### Patch Changes
+
+- Updated dependencies [[`e87a104`](https://github.com/useAvalon/Avalon/commit/e87a1043891e553e6496e632800f66212c76b6a1)]:
+  - @useavalon/avalon@0.9.5
+  - @useavalon/core@0.9.5
+
 ## 0.9.4
 
 ### Patch Changes

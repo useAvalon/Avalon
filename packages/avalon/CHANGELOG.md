@@ -1,5 +1,13 @@
 # @useavalon/avalon
 
+## 0.9.5
+
+### Patch Changes
+
+- [#185](https://github.com/useAvalon/Avalon/pull/185) [`e87a104`](https://github.com/useAvalon/Avalon/commit/e87a1043891e553e6496e632800f66212c76b6a1) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update `oxc-parser`, `oxc-transform` in `@useavalon/avalon`.
+- Updated dependencies []:
+  - @useavalon/core@0.9.5
+
 ## 0.9.4
 
 ### Patch Changes
