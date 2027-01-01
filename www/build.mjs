@@ -15,9 +15,11 @@ const NITRO_JSON = join(CWD, '.netlify', 'functions-internal', 'nitro.json');
 const SERVER_MJS = join(CWD, '.netlify', 'functions-internal', 'server', 'server.mjs');
 const OUTPUT_SSR = join(CWD, '.output', 'server', '_ssr', 'ssr.mjs');
 const CF_WORKER = join(CWD, 'dist', '_worker.js');
+const CF_NITRO_JSON = join(CWD, 'dist', 'nitro.json');
 
-/** True when Nitro finished a Cloudflare worker file, not an empty client-build directory. */
+// The worker can appear during the client build. Nitro writes its manifest after SSR.
 function isCloudflareWorkerReady() {
+	if (!existsSync(CF_NITRO_JSON)) return false;
 	try {
 		const st = statSync(CF_WORKER);
 		if (st.isFile()) return true;
@@ -28,6 +30,13 @@ function isCloudflareWorkerReady() {
 		return false;
 	}
 	return false;
+}
+
+function detectReadyOutput() {
+	if (isCloudflareWorkerReady()) return 'cloudflare-pages';
+	if (existsSync(NITRO_JSON) && existsSync(SERVER_MJS)) return 'netlify';
+	if (existsSync(OUTPUT_SSR)) return 'node-server';
+	return null;
 }
 
 console.log('[build] Starting vite build...');
@@ -51,7 +60,6 @@ const child = spawn('bunx', ['--bun', 'vite', 'build'], {
 
 const childPid = child.pid;
 let done = false;
-let killedEarly = false;
 let viteExitCode = 0;
 
 function killTree() {
@@ -68,13 +76,13 @@ function killTree() {
 	}
 }
 
-function finish() {
+function finish(stopVite = false) {
 	if (done) return;
 	done = true;
 	clearInterval(poll);
 	clearTimeout(absoluteTimeout);
 
-	if (killedEarly) killTree();
+	if (stopVite) killTree();
 
 	setTimeout(() => {
 		console.log('[build] Running post-build...');
@@ -100,13 +108,15 @@ function finish() {
 
 		if (!ok) process.exit(1);
 		console.log('[build] ✅ Complete');
-		process.exit(killedEarly || viteExitCode === 0 ? 0 : viteExitCode);
+		process.exit(viteExitCode);
 	}, 500);
 }
 
 child.on('exit', (code) => {
+	// A natural exit during the final writes must preserve Vite's exit code.
+	if (done) return;
 	console.log(`[build] vite build exited with code ${code}`);
-	viteExitCode = code ?? (killedEarly ? 0 : 1);
+	viteExitCode = code ?? 1;
 	finish();
 });
 
@@ -116,21 +126,14 @@ child.on('error', err => {
 });
 
 const poll = setInterval(() => {
-	// Cloudflare `_worker.js` appears during the client build; killing then
-	// aborts SSR. Only force-stop the Netlify/Node hang.
-	const netlifyReady = existsSync(NITRO_JSON) && existsSync(SERVER_MJS);
-	const nodeServerReady = existsSync(OUTPUT_SSR);
-	if (netlifyReady || nodeServerReady) {
-		killedEarly = true;
-		const kind = netlifyReady ? "netlify" : "node-server";
-		console.log(`[build] Output detected (${kind}), waiting 3s for final writes...`);
-		clearInterval(poll);
-		setTimeout(finish, 3_000);
-	}
+	const kind = detectReadyOutput();
+	if (!kind) return;
+	console.log(`[build] Output detected (${kind}), waiting 3s for final writes...`);
+	clearInterval(poll);
+	setTimeout(() => finish(true), 3_000);
 }, 1_000);
 
 const absoluteTimeout = setTimeout(() => {
 	console.error('[build] Timeout — killing build');
-	killedEarly = true;
-	finish();
+	finish(true);
 }, 240_000);
